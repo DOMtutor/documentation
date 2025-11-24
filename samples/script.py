@@ -6,7 +6,6 @@ import pathlib
 import sys
 
 import bcrypt
-import pytz
 import tzlocal
 
 from pydomjudge.model import (
@@ -14,7 +13,6 @@ from pydomjudge.model import (
     User,
     UserRole,
     Team,
-    TeamCategory,
     DefaultCategory,
     SystemCategory,
     Affiliation,
@@ -31,7 +29,6 @@ from pydomjudge.model.settings import (
 from pydomjudge.repository.kattis import Repository
 from pydomjudge.scripts.upload import UsersDescription
 
-
 def make_settings():
     judge_settings = JudgeSettings(
         judging=JudgingSettings(),
@@ -44,7 +41,7 @@ def make_settings():
         settings=judge_settings,
         base_time=1.5,
         user_whitelist=set(),
-        allowed_language_keys=["c", "java", "python"],
+        allowed_language_keys={"c", "java", "python"},
         team_categories=[DefaultCategory.Participants],
     ).serialize()
 

@@ -6,6 +6,6 @@
  * Setting up Kattis problemtools - Inside `problemtools`
    * `git submodule init --update --recursive`
    * `make` (may need `libgmp-dev`, `libboost-dev`) to compile `checktestdata`
-   * `pip install -e` to install problemtools into the venv
- * Installing pyjudge in the venv: `cd pyjudge && pip install -e`
+   * `pip install .` to install problemtools into the venv
+ * Installing pyjudge in the venv: `cd pyjudge && pip install .`
  * To build problems you may also need `texlive-latex-extra poppler-utils` (or your distribution's equivalent)
